@@ -43,6 +43,7 @@ function test_name_from_slug() {
 tests_file="${input_dir}/src/test/groovy/$(test_name_from_config || test_name_from_slug)"
 tests_file_original="${tests_file}.original"
 results_file="${output_dir}/results.json"
+features='{"tests": []}'
 
 # Create the output directory if it doesn't exist
 mkdir -p "${output_dir}"
@@ -93,7 +94,7 @@ mv -f "${tests_file_original}" "${tests_file}"
 # Write the results.json file based on the exit code of the command that was
 # just executed that tested the implementation file
 if [ $exit_code -eq 0 ]; then
-    jq -n '{version: 1, status: "pass"}' > ${results_file}
+    jq -n --argjson features "${features}" '{features: $features, status: "pass"}' > ${results_file}
 else
 
     # Sanitize the output
@@ -115,7 +116,7 @@ else
     colorized_test_output=$(echo "${sanitized_output}" | \
         GREP_COLORS='mt=01;31' grep --color=always -E -e '^\[ERROR\].+$|$')
 
-    jq -n --arg output "${colorized_test_output}" '{version: 1, status: "fail", message: $output}' > ${results_file}
+    jq -n --argjson features "${features}" --arg output "${colorized_test_output}" '{features: $features, status: "fail", message: $output}' > ${results_file}
 fi
 
 echo "${slug}: done"

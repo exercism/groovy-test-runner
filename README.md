@@ -11,6 +11,20 @@ To run the tests of an arbitrary exercise, do the following:
 
 Once the test runner has finished, its results will be written to `<output-dir>/results.json`.
 
+## Features
+
+Every `results.json` has a `features` key, which lists the features supported by this test runner.
+It takes the place of the `version` key.
+
+```json
+"features": {
+  "tests": []
+}
+```
+
+This test runner does not yet support any optional features, so every list is empty.
+The `features` value is set once, in `bin/run.sh`.
+
 ## Run the test runner on an exercise using Docker
 
 _This script is provided for testing purposes, as it mimics how test runners run in Exercism's production environment._
